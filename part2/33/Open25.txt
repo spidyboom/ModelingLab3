@@ -1,0 +1,69 @@
+* UIR 3. 3.3. Open M1, variant 2/5. Original nodes.
+CenterA  STORAGE 3
+CenterB  STORAGE 1
+CenterC  STORAGE 1
+CycleDur TABLE M1,50,50,40
+
+Arrivals GENERATE (Exponential(5,0,X$GapTime)),,0
+VisitA   QUEUE LineA
+         ENTER CenterA
+         DEPART LineA
+         ADVANCE (Exponential(2,0,10))
+         LEAVE CenterA
+
+* One uniform draw: [0,100) exit, [100,600) B, [600,1000) C.
+         ASSIGN 1,(Uniform(1,0,1000))
+         TEST L P1,100,OtherNode
+DoneCycles TABULATE CycleDur
+         TERMINATE
+OtherNode TEST L P1,600,VisitC
+VisitB   QUEUE LineB
+         ENTER CenterB
+         DEPART LineB
+         ADVANCE (Exponential(3,0,5))
+         LEAVE CenterB
+         TRANSFER ,VisitA
+VisitC   QUEUE LineC
+         ENTER CenterC
+         DEPART LineC
+         ADVANCE (Exponential(4,0,1.5))
+         LEAVE CenterC
+         TRANSFER ,VisitA
+
+ClockEnd GENERATE 3000000,,,1
+         TERMINATE 1
+
+* Run 1. Arrival rate 0.0286473333 per second.
+         INITIAL X$RunNum,1
+         INITIAL X$GapTime,34.9072630379
+         RMULT 1729,2347,3559,4783,5903
+         CLEAR OFF
+         START 1
+
+* Run 2. Arrival rate 0.0240000000 per second.
+         INITIAL X$RunNum,2
+         INITIAL X$GapTime,41.6666666667
+         RMULT 1729,2347,3559,4783,5903
+         CLEAR OFF
+         START 1
+
+* Run 3. Arrival rate 0.0255000000 per second.
+         INITIAL X$RunNum,3
+         INITIAL X$GapTime,39.2156862745
+         RMULT 1729,2347,3559,4783,5903
+         CLEAR OFF
+         START 1
+
+* Run 4. Arrival rate 0.0270000000 per second.
+         INITIAL X$RunNum,4
+         INITIAL X$GapTime,37.0370370370
+         RMULT 1729,2347,3559,4783,5903
+         CLEAR OFF
+         START 1
+
+* Run 5. Arrival rate 0.0285000000 per second.
+         INITIAL X$RunNum,5
+         INITIAL X$GapTime,35.0877192982
+         RMULT 1729,2347,3559,4783,5903
+         CLEAR OFF
+         START 1

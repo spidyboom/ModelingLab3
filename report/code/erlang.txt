@@ -1,0 +1,6 @@
+VisitB   QUEUE LineB
+         ENTER CenterB
+         DEPART LineB
+         ADVANCE (Exponential(3,0,2.5)+Exponential(5,0,2.5))
+         LEAVE CenterB
+         TRANSFER ,VisitA

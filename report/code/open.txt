@@ -1,0 +1,41 @@
+* UIR 3. 3.3. Open M1, variant 2/5. Original nodes.
+CenterA  STORAGE 3
+CenterB  STORAGE 1
+CenterC  STORAGE 1
+CycleDur TABLE M1,50,50,40
+
+Arrivals GENERATE (Exponential(5,0,X$GapTime)),,0
+VisitA   QUEUE LineA
+         ENTER CenterA
+         DEPART LineA
+         ADVANCE (Exponential(2,0,10))
+         LEAVE CenterA
+
+* One uniform draw: [0,100) exit, [100,600) B, [600,1000) C.
+         ASSIGN 1,(Uniform(1,0,1000))
+         TEST L P1,100,OtherNode
+DoneCycles TABULATE CycleDur
+         TERMINATE
+OtherNode TEST L P1,600,VisitC
+VisitB   QUEUE LineB
+         ENTER CenterB
+         DEPART LineB
+         ADVANCE (Exponential(3,0,5))
+         LEAVE CenterB
+         TRANSFER ,VisitA
+VisitC   QUEUE LineC
+         ENTER CenterC
+         DEPART LineC
+         ADVANCE (Exponential(4,0,1.5))
+         LEAVE CenterC
+         TRANSFER ,VisitA
+
+ClockEnd GENERATE 3000000,,,1
+         TERMINATE 1
+
+* Run 1. Arrival rate 0.0286473333 per second.
+         INITIAL X$RunNum,1
+         INITIAL X$GapTime,34.9072630379
+         RMULT 1729,2347,3559,4783,5903
+         CLEAR OFF
+         START 1

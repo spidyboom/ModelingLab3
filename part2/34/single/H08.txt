@@ -1,0 +1,50 @@
+* UIR3 part 2. M1 closed network, variant 2/5.
+* Each run ends at 3000000 seconds. Throughput = DoneCycles entries / time.
+CenterA  STORAGE 3
+CenterB  STORAGE 1
+CenterC  STORAGE 1
+CycleDur TABLE M1,50,50,40
+
+* One initial customer plus PopSize minus one copies.
+SeedJob  GENERATE ,,,1
+         TEST G X$PopSize,1,NewCycle
+         SPLIT (X$PopSize-1)
+NewCycle MARK
+VisitA   QUEUE LineA
+         ENTER CenterA
+         DEPART LineA
+         ADVANCE (Exponential(2,0,10))
+         LEAVE CenterA
+
+* One uniform draw: [0,100) cycle, [100,600) B, [600,1000) C.
+         ASSIGN 1,(Uniform(1,0,1000))
+         TEST L P1,100,OtherNode
+DoneCycles TABULATE CycleDur
+         TRANSFER ,NewCycle
+OtherNode TEST L P1,600,VisitC
+VisitB   QUEUE LineB
+         ENTER CenterB
+         DEPART LineB
+         ASSIGN 2,(Uniform(5,0,7))
+         TEST L P2,1,ShortB
+         ADVANCE (Exponential(3,0,20))
+         TRANSFER ,FreeB
+ShortB   ADVANCE (Exponential(3,0,2.5))
+FreeB    LEAVE CenterB
+         TRANSFER ,VisitA
+VisitC   QUEUE LineC
+         ENTER CenterC
+         DEPART LineC
+         ADVANCE (Exponential(4,0,1.5))
+         LEAVE CenterC
+         TRANSFER ,VisitA
+
+* The timer is separate from the circulating customers.
+ClockEnd GENERATE 3000000,,,1
+         TERMINATE 1
+
+         INITIAL X$PopSize,8
+         RMULT 1729,2347,3559,4783,5903
+         CLEAR OFF
+         START 1
+

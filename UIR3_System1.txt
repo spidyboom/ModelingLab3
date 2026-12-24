@@ -1,0 +1,31 @@
+* UIR 3 - System 1 from UIR 2. Time unit: second.
+T_arr   EQU 2
+T_serv  EQU 10
+CapA    EQU 1
+CapB    EQU 4
+WaitTime TABLE M1,0,5,30
+StayTime TABLE M1,5,5,30
+
+Arrivals GENERATE (Exponential(20,0,T_arr))
+         TRANSFER .30,PathA,PathB
+
+PathA    TEST L Q$LineA,CapA,Lost
+         QUEUE LineA
+         SEIZE ServerA
+         DEPART LineA
+         TABULATE WaitTime
+         ADVANCE (Exponential(553,0,T_serv))
+         RELEASE ServerA
+         TRANSFER ,Served
+
+PathB    TEST L Q$LineB,CapB,Lost
+         QUEUE LineB
+         SEIZE ServerB
+         DEPART LineB
+         TABULATE WaitTime
+         ADVANCE (Exponential(554,0,T_serv))
+         RELEASE ServerB
+
+Served   TABULATE StayTime
+         TERMINATE 1
+Lost     TERMINATE 1

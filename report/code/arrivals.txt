@@ -1,0 +1,8 @@
+* EP
+Arrivals GENERATE (Exponential(5,0,34.3438043777)),,0
+* ED
+Arrivals GENERATE 34.3438043777,,0
+* HP
+Arrivals GENERATE (Exponential(5,0,37.6435159044)),,0
+* HD
+Arrivals GENERATE 37.6435159044,,0

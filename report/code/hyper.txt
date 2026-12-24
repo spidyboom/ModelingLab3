@@ -1,0 +1,10 @@
+VisitB   QUEUE LineB
+         ENTER CenterB
+         DEPART LineB
+         ASSIGN 2,(Uniform(5,0,7))
+         TEST L P2,1,ShortB
+         ADVANCE (Exponential(3,0,20))
+         TRANSFER ,FreeB
+ShortB   ADVANCE (Exponential(3,0,2.5))
+FreeB    LEAVE CenterB
+         TRANSFER ,VisitA
